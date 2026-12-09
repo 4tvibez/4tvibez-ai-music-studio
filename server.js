@@ -6,7 +6,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 const ACE_STEP_SPACE =
-  process.env.ACE_STEP_SPACE || "ACE-Step/Ace-Step-v1.5";
+  process.env.ACE_STEP_SPACE || "ACE-Music/Ace-Step-v1.5";
 const ACE_STEP_API =
   process.env.ACE_STEP_API || "/generation_wrapper";
 const HF_TOKEN =
