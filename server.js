@@ -1,5 +1,6 @@
 import express from "express";
 import { Client } from "@gradio/client";
+import path from "node:path";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,7 +15,7 @@ const HF_TOKEN =
 let aceClientPromise = null;
 
 app.use(express.json({ limit: "2mb" }));
-app.use(express.static(process.cwd()));
+app.use(express.static(path.join(process.cwd(), "public")));
 
 async function getAceClient() {
   if (!aceClientPromise) {
@@ -210,8 +211,8 @@ app.post("/api/generate", async (req, res) => {
   }
 });
 
-app.get("/{*splat}", (req, res) => {
-  res.sendFile(`${process.cwd()}/index.html`);
+app.use((req, res) => {
+  res.status(404).json({ ok: false, error: "Route not found." });
 });
 
 app.listen(PORT, "0.0.0.0", () => {
